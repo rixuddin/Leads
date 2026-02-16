@@ -728,23 +728,4 @@
     lines.push("CUSTOMERS EXPORT");
     lines.push(`Count: ${customers.length}`);
     lines.push("----");
-    customers.forEach((c, i) => {
-      lines.push(
-        `${i+1}. ${c.name} | ${c.phone}` +
-        (c.provider ? ` | ${c.provider}` : "") +
-        ` | Purchase: ${c.purchaseDate}` +
-        ` | Eligible: ${c.eligibleDate}` +
-        ` | Reminder: ${c.reminderDate}` +
-        (c.notes ? ` | Notes: ${c.notes}` : "")
-      );
-    });
-    emailExport("Lead Tracker - Customers Export", lines);
-  });
-
-  // --------- Initial render ----------
-  renderLeads();
-  renderCustomers();
-})();
-</script>
-</body>
-</html>
+    customers.forEach(
